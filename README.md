@@ -1,7 +1,7 @@
 # 🚀  Angular
 
 <p align="center">
-  *Blog desenvolvido com Angular, TypeScript e SCSS*
+  Blog desenvolvido com Angular, TypeScript e SCSS
   <br />
   Projeto desenvolvido durante a trilha Formação Angular Developer da DIO.
 </p>
