@@ -1,0 +1,39 @@
+@if (post(); as article) {
+  <article class="article-page">
+    <div class="container article-container">
+      <a class="back-link" routerLink="/">← Voltar para todos os artigos</a>
+      <header class="article-header">
+        <span class="article-category">{{ article.category }} <i></i> {{ article.readTime }}</span>
+        <h1>{{ article.title }}</h1>
+        <p class="article-excerpt">{{ article.excerpt }}</p>
+        <div class="article-author"><span class="avatar">W</span><span><strong>{{ article.author }}</strong><small>Publicado em {{ article.date }}</small></span></div>
+      </header>
+      <div class="article-cover" [style.background-image]="'url(' + article.image + ')'"></div>
+      <div class="article-body">
+        @for (paragraph of article.content; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        <div class="article-end">✦</div>
+      </div>
+      <div class="article-footer"><span>Categoria: <strong>{{ article.category }}</strong></span><a routerLink="/">Explorar outras leituras ↗</a></div>
+    </div>
+  </article>
+  @if (relatedPosts().length > 0) {
+    <section class="related-section">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">CONTINUE EXPLORANDO</span><h2>Leituras relacionadas</h2></div></div>
+        <div class="related-grid">
+          @for (related of relatedPosts(); track related.id) {
+            <app-post-card [post]="related" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else if (posts().length === 0) {
+  <section class="not-found-inline container"><p>Carregando artigo...</p></section>
+} @else {
+  <section class="not-found-inline container">
+    <span>404</span><h1>Este artigo não foi encontrado.</h1><a routerLink="/">Voltar para a página inicial</a>
+  </section>
+}

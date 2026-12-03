@@ -1,0 +1,15 @@
+<article class="featured">
+  <a class="featured-image" [routerLink]="['/post', post().slug]" [style.background-image]="'url(' + post().image + ')'">
+    <span class="image-label">LEITURA EM DESTAQUE</span>
+  </a>
+  <div class="featured-copy">
+    <span class="eyebrow">{{ post().category }} <i></i> {{ post().readTime }}</span>
+    <h2><a [routerLink]="['/post', post().slug]">{{ post().title }}</a></h2>
+    <p>{{ post().excerpt }}</p>
+    <div class="post-byline">
+      <span class="avatar">W</span>
+      <span><strong>{{ post().author }}</strong><small>{{ post().date }}</small></span>
+      <a class="read-link" [routerLink]="['/post', post().slug]" aria-label="Ler artigo">Ler artigo <b>↗</b></a>
+    </div>
+  </div>
+</article>
